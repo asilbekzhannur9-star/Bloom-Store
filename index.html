@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloom Store | Гүлдер дүкені</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<header class="header">
+    <a href="#" class="logo">Bloom<span>Store.</span></a>
+<nav>
+    <a href="#home">Басты бет</a>
+    <a href="#catalog">Каталог</a>
+    <a href="#about">Біз туралы</a>
+    <a href="#contact">Байланыс</a>
+    <a href="#auth">Кіру / Тіркелу</a>
+</nav>
+    <a href="#catalog" class="header-btn">Гүл таңдау</a>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <p class="small-title">ГҮЛДЕР ӘЛЕМІНЕ ҚОШ КЕЛДІҢІЗ</p>
+        <h1>Әр сәтке арналған<br><span>әдемі гүлдер</span></h1>
+        <p>
+            Жақындарыңызға қуаныш сыйлаңыз.
+            Ең әдемі гүл шоқтарын бізден таба аласыз.
+        </p>
+        <a href="#catalog" class="main-btn">Каталогты көру</a>
+    </div>
+</section>
+
+<section class="features">
+    <div class="feature">
+        <span>🌷</span>
+        <h3>Жаңа гүлдер</h3>
+        <p>Әрдайым балғын гүлдер</p>
+    </div>
+
+    <div class="feature">
+        <span>🎁</span>
+        <h3>Әдемі безендіру</h3>
+        <p>Ерекше гүл композициялары</p>
+    </div>
+
+    <div class="feature">
+        <span>🚚</span>
+        <h3>Жылдам жеткізу</h3>
+        <p>Тапсырысыңызды жеткіземіз</p>
+    </div>
+</section>
+
+<!-- Тіркелу және жүйеге кіру -->
+<section class="auth-section" id="auth">
+
+    <div class="section-heading">
+        <p class="small-title">BLOOM STORE</p>
+        <h2>Жеке кабинет</h2>
+        <p>Дүкенге қош келдіңіз!</p>
+    </div>
+
+    <div class="auth-container">
+
+        <!-- Тіркелу -->
+        <form id="registerForm" class="auth-form">
+
+            <h3>Тіркелу</h3>
+
+            <input
+                type="text"
+                id="registerName"
+                placeholder="Аты-жөніңіз"
+                required
+            >
+
+            <input
+                type="email"
+                id="registerEmail"
+                placeholder="Email"
+                required
+            >
+
+            <input
+                type="password"
+                id="registerPassword"
+                placeholder="Құпиясөз (кемінде 6 таңба)"
+                minlength="6"
+                required
+            >
+
+            <button type="submit" class="main-btn">
+                Тіркелу
+            </button>
+
+            <p id="registerMessage"></p>
+
+        </form>
+
+        <!-- Жүйеге кіру -->
+        <form id="loginForm" class="auth-form">
+
+            <h3>Жүйеге кіру</h3>
+
+            <input
+                type="email"
+                id="loginEmail"
+                placeholder="Email"
+                required
+            >
+
+            <input
+                type="password"
+                id="loginPassword"
+                placeholder="Құпиясөз"
+                required
+            >
+
+            <button type="submit" class="main-btn">
+                Кіру
+            </button>
+
+            <p id="loginMessage"></p>
+
+        </form>
+
+    </div>
+
+    <div id="userPanel" class="user-panel" hidden>
+        <h3 id="welcomeUser"></h3>
+        <button id="logoutBtn" class="cancel-btn">
+            Жүйеден шығу
+        </button>
+    </div>
+
+</section>
+
+<section class="catalog" id="catalog">
+    <div class="section-heading">
+        <p class="small-title">БІЗДІҢ ҰСЫНЫСТАР</p>
+        <h2>Гүлдер каталогы</h2>
+        <p>Өзіңізге ұнаған гүл шоғын таңдаңыз</p>
+    </div>
+
+    <div class="filters">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Гүл атауын іздеу..."
+        >
+
+        <select id="categoryFilter">
+            <option value="">Барлық санаттар</option>
+            <option value="Раушан">Раушан</option>
+            <option value="Қызғалдақ">Қызғалдақ</option>
+            <option value="Пион">Пион</option>
+            <option value="Басқа">Басқа</option>
+        </select>
+    </div>
+
+    <div id="flowersList" class="flowers-grid">
+        <p>Гүлдер жүктелуде...</p>
+    </div>
+</section>
+
+<section class="admin-section" id="admin">
+    <div class="section-heading">
+        <p class="small-title">БАСҚАРУ БӨЛІМІ</p>
+        <h2>Гүл қосу</h2>
+        <p>Жаңа гүлді каталогқа енгізіңіз</p>
+    </div>
+
+    <form id="flowerForm" class="flower-form">
+        <input type="hidden" id="flowerId">
+
+        <input
+            type="text"
+            id="flowerName"
+            placeholder="Гүл атауы"
+            required
+        >
+
+        <select id="flowerCategory" required>
+            <option value="">Санатты таңдаңыз</option>
+            <option value="Раушан">Раушан</option>
+            <option value="Қызғалдақ">Қызғалдақ</option>
+            <option value="Пион">Пион</option>
+            <option value="Басқа">Басқа</option>
+        </select>
+
+        <input
+            type="number"
+            id="flowerPrice"
+            placeholder="Бағасы (теңге)"
+            min="1"
+            required
+        >
+
+        <input
+            type="url"
+            id="flowerImage"
+            placeholder="Суреттің сілтемесі"
+        >
+
+        <textarea
+            id="flowerDescription"
+            placeholder="Гүл туралы сипаттама"
+        ></textarea>
+
+        <button type="submit" class="main-btn" id="submitBtn">
+            Гүлді қосу
+        </button>
+
+        <button type="button" id="cancelEdit" class="cancel-btn" hidden>
+            Өзгертуден бас тарту
+        </button>
+    </form>
+
+    <p id="formMessage"></p>
+</section>
+
+<!-- Менің тапсырыстарым -->
+<section class="orders-section" id="orders">
+    <h2>Менің тапсырыстарым</h2>
+    <p class="section-description">
+        Сіз берген тапсырыстардың тізімі
+    </p>
+
+    <div id="ordersList">
+        <p>Тапсырыстарды көру үшін жүйеге кіріңіз.</p>
+    </div>
+</section>
+
+<section class="about" id="about">
+    <p class="small-title">БІЗ ТУРАЛЫ</p>
+    <h2>Bloom Store – қуаныш сыйлайтын гүлдер дүкені</h2>
+    <p>
+        Біз әрбір ерекше сәтті әдемі гүлдермен безендіруге
+        көмектесеміз. Біздің мақсатымыз – адамдарға
+        қуаныш пен жақсы көңіл күй сыйлау.
+    </p>
+</section>
+
+<footer id="contact">
+    <h2>Bloom Store.</h2>
+    <p>Гүлдер арқылы сезіміңізді жеткізіңіз 🌸</p>
+    <p>Байланыс: bloomstore@gmail.com</p>
+    <p>© 2026 Bloom Store. Барлық құқықтар қорғалған.</p>
+</footer>
+
+</body>
+</html>
